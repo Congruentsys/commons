@@ -2,19 +2,43 @@
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
 **License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
-**Status:** Published format-status spec · **Format version described:** v1.3 · **As of:** 2026-07-28
+**Status:** Published format-status spec · **Format version described:** v1.3 · **As of:** 2026-08-07
 **Implementation-free.** Describes a document format and its lifecycle status. No parser/loader is included.
 
 ---
 
 ## 0. Version reconciliation (read first — this is a status spec)
 
-Planning documents reference a prospective **"Yurtle v2."** To be precise and
-honest: **no `v2` format definition has shipped.** The last *published* Yurtle
-format version is **v1.3**, and this document specifies v1.3 and states its
-current status. "v2" is a forward-looking label with no on-disk definition; it is
-**not** published here, because publishing a version that does not exist would be
-exactly the kind of unfalsifiable claim this commons refuses.
+**This document specifies Yurtle v1.3.** A **v2 line has shipped** and is
+published separately, so read this spec as *"the v1.3 shape, and its lifecycle
+status"* — not as *"the newest Yurtle."*
+
+The v2 line lives in [`github.com/hankh95/yurtle`](https://github.com/hankh95/yurtle)
+(public, MIT), which has published since **February 2026**:
+
+| Version | Where | What it adds |
+|---|---|---|
+| **v2.1** | `yurtle-spec.md` | `yurtle-table` — tabular RDF |
+| **v2.0** | `y-layers-spec.md` | the Y-layer model (Y0–Y6) for AI beings |
+| v1.3 | *this document* | Yurtle blocks with code-fence syntax |
+
+Don't take that on our word — it is two commands, no auth:
+
+```bash
+gh api 'repos/hankh95/yurtle/contents/yurtle-spec.md'   --jq .content | base64 -d | head -1
+gh api 'repos/hankh95/yurtle/contents/y-layers-spec.md' --jq .content | base64 -d | head -1
+```
+
+**Correction (2026-08-07).** Every version of this spec published before this one
+opened §0 by asserting that *"no `v2` format definition has shipped"* and that v2
+was *"a forward-looking label with no on-disk definition"* — and called publishing
+a version that does not exist *"exactly the kind of unfalsifiable claim this
+commons refuses."* That was **false when written**: v2.0 and v2.1 had been public
+under our own account since February 2026, and the commands above have always
+refuted it in one step. The claim is withdrawn. It is recorded here rather than
+quietly deleted, because a commons whose pitch is falsifiability owes a reader the
+diff when it gets something wrong — especially in redistributable CC-BY material
+that may already be in circulation with our attribution on it.
 
 **Current status of the format (as of 2026-07-28):**
 
