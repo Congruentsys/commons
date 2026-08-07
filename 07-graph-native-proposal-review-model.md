@@ -1,7 +1,7 @@
 # Graph-Native Proposal / Review Model
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published format spec · **Version:** 1.0.1 · **As of:** 2026-08-07
 **Implementation-free.** Describes the *model* of a graph-native code-review workflow — the proposal lifecycle, the review verbs, and the invariants they enforce. The store implementation, the safety-gate classifier, and the diff engine are **not** included.
 

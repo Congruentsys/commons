@@ -1,7 +1,7 @@
 # `kanban.cmd.*` Wire Protocol
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published format spec · **Version:** 1.0 · **As of:** 2026-07-30
 **Implementation-free.** Describes the *wire protocol* by which clients talk to a shared kanban server over a message bus — the subject scheme, the request/reply shape, the event stream, and the concurrency contract. The server, the store, and the transport library are **not** included.
 
@@ -88,9 +88,24 @@ state, §4).
 
 ## 6. What this publishes and what it withholds
 
-**Publishes:** the subject scheme, the request/reply + error contract, the verb
-set, the single-writer concurrency guarantee, and the event-stream shape — enough
-to build an interoperable client or an alternative conformant server.
+**Publishes:** the subject scheme, the request/reply envelope and error-reporting
+contract, the verb set, the single-writer concurrency guarantee, and the
+event-stream shape — **the transport contract an interoperable client must
+honour.**
+
+**Not yet published — and you need it to interoperate fully:** the **per-verb
+request payload and reply object shapes**, and a **closed error-code set** (the
+codes named above are introduced with "e.g." and are not exhaustive). §3 defers
+payload shapes to the item/relation model in
+[01](01-kanban-board-item-relation-format.md), but 01 defines an item *row*, not a
+wire *message* — so two clients written independently from this document today
+would agree on subjects and could still disagree on field names.
+
+Earlier revisions of this section claimed this spec published "enough to build an
+interoperable client or an alternative conformant server." Against the list above
+that was an overstatement, and it is withdrawn. Build against the transport
+contract with confidence; treat payload field names as unspecified until they are
+published here.
 
 **Withholds:** the server implementation, the store/persistence layer, the
 message-bus library binding, and any domain-specific verb logic.

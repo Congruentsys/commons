@@ -1,6 +1,6 @@
 # Specifications & Methods Commons
 
-**NuSy / Congruent Systems** · **License:** CC-BY-4.0 · **As of:** 2026-08-06
+**NuSy / Congruent Systems** · **License:** CC-BY-4.0 · **As of:** 2026-08-07
 
 Between open code and closed code sits a third category: **openly published,
 implementation-free specifications**, licensed CC-BY-4.0, that explicitly *invite*
@@ -83,18 +83,34 @@ For these documentation artifacts:
 
 | # | Gate item | How it is satisfied here |
 |---|---|---|
-| 1 | **Builds from a clean clone; zero path deps** | Each spec is self-contained Markdown; the only cross-links are within `specs/commons/`. No link reaches into closed source. |
+| 1 | **Builds from a clean clone; zero path deps** | Each spec is self-contained Markdown; the only cross-links are between the specs in this repository. No link reaches into closed source. |
 | 2 | **No core-IP subtree, no closed vocabulary** | Enforced by the export gate in our private monorepo — a lexical scan for the closed-concept token set (layered-knowledge tags, plane tags, kernel/proof-internal type names). RED blocks. Reviewer ≠ author confirms. |
 | 3 | **No research/eval data; no board content** | The specs contain *format shapes* and neutral examples only — no eval numbers, no real board items (ids like `EXPR-0000` are illustrative). |
-| 4 | **License scan** | CC-BY-4.0 header on every spec ([LICENSE](LICENSE-CC-BY-4.0.txt)); the gate script asserts the header is present. |
+| 4 | **License scan** | CC-BY-4.0 header on every spec ([LICENSE](LICENSE), [NOTICE](NOTICE.md)); the gate script asserts the header is present. |
 | 5 | **Manifest records the export** | This repository IS the export record: its git history is the manifest, and every change to a published spec is a reviewed commit here. |
 | 6 | **Sign-off per export** | Publication is a deliberate, signed act rather than an automatic consequence of a merge. This tranche was signed off on 2026-08-06. |
 
-Run the gate locally:
+**The gate itself runs in our private source repo, not here** — it scans the
+pre-export tree, so it has nothing to run against in this repository. Earlier
+revisions of this README printed `scripts/foss-commons-export-gate.sh` as though
+you could run it from a clone; there is no `scripts/` directory here and never
+was. That command is withdrawn.
+
+Two of the three properties it asserts are checkable **right here, against this
+clone**, and you should not take our word for them:
 
 ```sh
-scripts/foss-commons-export-gate.sh          # GREEN = specs carry no closed vocabulary + all licensed + all have a Conformance section
+# every published spec carries the CC-BY-4.0 grant
+for f in 0*.md; do printf '%s %s\n' "$(grep -c 'SPDX-License-Identifier: CC-BY-4.0' "$f")" "$f"; done
+
+# every published spec has a Conformance section
+for f in 0*.md; do printf '%s %s\n' "$(grep -cE '^#+ .*[Cc]onformance' "$f")" "$f"; done
 ```
+
+Both print a non-zero count for all 8 specs. The third property — **no closed
+vocabulary** — is a lexical scan against a token set we do not publish, so it
+cannot be reproduced from this repository; it is asserted, not falsifiable here,
+and is marked as such in row 2 of the table above.
 
 ---
 

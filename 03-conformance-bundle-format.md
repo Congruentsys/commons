@@ -1,7 +1,7 @@
 # Conformance-Bundle Format
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published format spec · **Version:** 1.0 · **As of:** 2026-07-28
 **Implementation-free.** Describes the shape of a conformance bundle. The verifier that *runs* a battery and the engine under test are **not** included.
 
@@ -35,7 +35,7 @@ re-run it, nothing about how the verifier is built.
 ```json
 {
   "battery_id": "example-format-conformance",
-  "tests_spec": "specs/commons/01-kanban-board-item-relation-format.md#6",
+  "tests_spec": "01-kanban-board-item-relation-format.md#6",
   "description": "Checks item shape, forward-only FSM, and typed-edge domain/range.",
   "runner": "example-conformance-runner --spec 01 --report out.json",
   "metrics": [
@@ -107,7 +107,7 @@ A **conformance bundle** binds a claim to its battery and its evidence:
 {
   "bundle_version": "1.0",
   "claim": "nusy-kanban reference store conforms to Kanban Board/Item/Relation Format §6",
-  "spec_ref": "specs/commons/01-kanban-board-item-relation-format.md",
+  "spec_ref": "01-kanban-board-item-relation-format.md",
   "battery": { "...": "the §1 battery-manifest" },
   "artifacts": [ { "...": "one or more §2 signed-eval-artifacts" } ],
   "result": "PASS"

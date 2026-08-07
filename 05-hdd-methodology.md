@@ -1,7 +1,7 @@
 # Hypothesis-Driven Development (HDD) — Methodology
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published method · **Version:** 1.0 · **As of:** 2026-07-28
 **Implementation-free.** This is a *how-to* for a working discipline. It names no engine internals — the method is the whole of it.
 
