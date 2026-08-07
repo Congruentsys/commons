@@ -1,7 +1,7 @@
 # Yurtle Format — Status & Specification
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published format-status spec · **Format version described:** v1.3 · **As of:** 2026-08-07
 **Implementation-free.** Describes a document format and its lifecycle status. No parser/loader is included.
 
@@ -71,6 +71,12 @@ two mechanisms for attaching machine-readable RDF triples:
 
 Both map to RDF triples over the `https://nusy.dev/` namespace family, so a
 Yurtle corpus is simultaneously human-readable prose and a queryable graph.
+
+> **`nusy.dev` does not resolve, and is not meant to.** `host nusy.dev` returns
+> NXDOMAIN today. RDF namespace URIs are *identifiers*, not fetch targets — no
+> part of this format dereferences them, and an implementation must not require
+> them to resolve. Stated explicitly because a reimplementer who assumes
+> otherwise will waste time on it.
 
 ---
 

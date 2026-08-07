@@ -1,7 +1,7 @@
 # Kanban Board / Item / Relation Format
 
 **Specifications & Methods Commons — NuSy / Congruent Systems**
-**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE-CC-BY-4.0.txt)
+**License:** CC-BY-4.0 (`SPDX-License-Identifier: CC-BY-4.0`) · see [LICENSE](LICENSE) and [NOTICE](NOTICE.md)
 **Status:** Published format spec · **Version:** 1.0 · **As of:** 2026-07-28
 **Implementation-free.** This document describes a data format. It does not include the engine that reads or writes it. Independent reimplementation is invited.
 
@@ -201,8 +201,17 @@ direction of an inverse pair is ever stored**; the other is derived.
   malformed vocabulary document falls back to a compiled strict set rather than
   silently opening the vocabulary.
 
-The ontology document that defines this vocabulary is itself part of the format
-and is published alongside this spec.
+**The normative vocabulary is the table in this section.** A conformant
+implementation is built from §5 as written here — the predicate list, with each
+predicate's domain, range and inverse, is complete and reimplementable from this
+document alone.
+
+An implementation will typically *hold* that vocabulary as an OWL/Turtle document
+so it can be data-driven (above), but **no such document is published here.**
+Earlier revisions of this spec said one was "published alongside this spec"; that
+was never true — no `.ttl`/`.owl`/`.rdf` file has existed in this repository at
+any commit. The promise is withdrawn rather than left standing: §5's table is the
+authority, and it needs no companion file to be complete.
 
 ---
 
@@ -235,8 +244,10 @@ falsify each of the following by construction:
    *Falsify:* find a required field or predicate that encodes a domain-specific
    or reasoning-internal concept.
 
-A reference **ontology document** (the §5 vocabulary as OWL/Turtle) accompanies
-this spec; conformance to §5 can be checked mechanically against it.
+**Conformance to §5 is checked against §5's table**, which is normative and
+self-contained. No reference ontology document accompanies this spec — see the
+note at the end of §5. An implementation is free to encode that table as
+OWL/Turtle and check against its own copy; nothing here depends on ours.
 
 ---
 
