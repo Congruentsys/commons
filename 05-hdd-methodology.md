@@ -54,7 +54,7 @@ validated claim, optionally a paper).
 
 ## 3. The critical feedback loop — only validated changes ship
 
-```
+```text
 IDEA → HYPOTHESIS → EXPERIMENT (on a branch) → RESULTS
                                                  │
               VALIDATED → merge the branch → the improvement ships
@@ -93,7 +93,7 @@ The three are *linked*, so anyone can traverse claim → metric → run → numb
 
 ## 5. The lifecycle
 
-```
+```text
 Phase 0 DISCOVERY   idea → literature review → formalized hypothesis
 Phase 1 DESIGN      experiment protocol + measures (pre-registered)
 Phase 2 EXECUTION   run the experiment on the branch → collect data

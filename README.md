@@ -17,7 +17,7 @@ gravity and standards-power live — are shared. This directory is that commons.
 > never pay us. If you implement one, the Conformance section in each spec is the
 > list you can falsify by construction — use it, and tell us where we were unclear.
 >
-> The reviewed source of record lives in the private monorepo; this repository is
+> The reviewed source of record lives in our private source repository; this repository is
 > the published copy. Corrections and questions are welcome as issues or PRs.
 
 ---
@@ -44,7 +44,7 @@ A method adopted by teams who never pay us is the mission succeeding.
 ## The kanban-core protocol tranche
 
 Companion specs published alongside the **[arrow-kanban](https://github.com/hankh95/arrow-kanban)**
-FOSS core — the graph-native kanban the fleet runs on. These open the review
+FOSS core — the graph-native kanban this project runs on. These open the review
 model and collaboration protocol that spec 01 named as *withheld*: now that the
 open core ships them, they are published here (implementation-free — the engines
 stay private).
@@ -84,7 +84,7 @@ For these documentation artifacts:
 | # | Gate item | How it is satisfied here |
 |---|---|---|
 | 1 | **Builds from a clean clone; zero path deps** | Each spec is self-contained Markdown; the only cross-links are between the specs in this repository. No link reaches into closed source. |
-| 2 | **No core-IP subtree, no closed vocabulary** | Enforced by the export gate in our private monorepo — a lexical scan for the closed-concept token set (layered-knowledge tags, plane tags, kernel/proof-internal type names). RED blocks. Reviewer ≠ author confirms. |
+| 2 | **No core-IP subtree, no closed vocabulary** | Enforced by the export gate in our private source repository — a lexical scan for the closed-concept token set (layered-knowledge tags, plane tags, kernel/proof-internal type names). RED blocks. Reviewer ≠ author confirms. |
 | 3 | **No research/eval data; no board content** | The specs contain *format shapes* and neutral examples only — no eval numbers, no real board items (ids like `EXPR-0000` are illustrative). |
 | 4 | **License scan** | CC-BY-4.0 header on every spec ([LICENSE](LICENSE), [NOTICE](NOTICE.md)); the gate script asserts the header is present. |
 | 5 | **Manifest records the export** | This repository IS the export record: its git history is the manifest, and every change to a published spec is a reviewed commit here. |

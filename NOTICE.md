@@ -1,6 +1,6 @@
 # Specifications & Methods Commons — Licence Notice
 
-**SPDX-License-Identifier: CC-BY-4.0**
+`SPDX-License-Identifier: CC-BY-4.0`
 
 Every specification in this repository is published under the **Creative Commons
 Attribution 4.0 International License (CC-BY-4.0)**. The full legal code is in

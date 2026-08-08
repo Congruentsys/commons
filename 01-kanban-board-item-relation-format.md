@@ -32,7 +32,7 @@ tabular or document store conforms).
 
 | Field | Logical type | Req? | Meaning |
 |---|---|:--:|---|
-| `id` | string | yes | Stable identifier, `PREFIX-NNNN` (e.g. `EX-1234`). Prefix encodes type; number is globally monotonic. |
+| `id` | string | yes | Stable identifier, `PREFIX-NNNN` (e.g. `EX-1234`). Prefix encodes type; number is globally monotonic. <!-- export-gate-allow: EX-1234 is a fabricated illustration of the PREFIX-NNNN shape, not a reference to any real item; an all-zeros form would obscure that the number is monotonic --> |
 | `title` | string | yes | One-line human title. |
 | `item_type` | string | yes | One of the type vocabulary (§2). |
 | `status` | string | yes | A state from this type's lifecycle (§4). |
@@ -40,9 +40,9 @@ tabular or document store conforms).
 | `created` | timestamp | yes | Creation time. |
 | `assignee` | string | no | Responsible agent/person, or unset. |
 | `board` | string | yes | `development` \| `research` (§3). |
-| `tags` | list<string> | no | Free-form filter tags. |
-| `related` | list<string> | no | Flat projection of `related` edges (§5) — a convenience column. |
-| `depends_on` | list<string> | no | Flat projection of `dependsOn` edges (§5). |
+| `tags` | `list<string>` | no | Free-form filter tags. |
+| `related` | `list<string>` | no | Flat projection of `related` edges (§5) — a convenience column. |
+| `depends_on` | `list<string>` | no | Flat projection of `dependsOn` edges (§5). |
 | `body` | string | no | Markdown body (phases, acceptance criteria, notes). |
 | `body_hash` | string | no | Content hash of `body` for change detection. |
 | `deleted` | bool | yes | Soft-delete tombstone (rows are never hard-deleted). |
@@ -52,6 +52,7 @@ tabular or document store conforms).
 | `priority_rank` | int | no | Derived ordering key for ranked views. |
 
 **Rules.**
+
 - `id` is immutable once allocated; the number is monotonic across all types and
   both boards (one global counter), so ids never collide across boards.
 - `deleted = true` is a tombstone, not a row removal — history is append-only.
@@ -189,6 +190,7 @@ direction of an inverse pair is ever stored**; the other is derived.
 | `measures` | Measure → Experiment \| Hypothesis | — | Measure tracks an outcome. |
 
 **Rules.**
+
 - Domain/range are **enforced**: an edge whose endpoints violate the declared
   domain/range is rejected, and a rejected edge rejects the whole write (no
   half-related item).
