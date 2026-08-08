@@ -19,7 +19,7 @@ The v2 line lives in [`github.com/hankh95/yurtle`](https://github.com/hankh95/yu
 | Version | Where | What it adds |
 |---|---|---|
 | **v2.1** | `yurtle-spec.md` | `yurtle-table` — tabular RDF |
-| **v2.0** | `y-layers-spec.md` | the Y-layer model (Y0–Y6) for AI beings |
+| **v2.0** | `y-layers-spec.md` | the layered knowledge model for AI beings |
 | v1.3 | *this document* | Yurtle blocks with code-fence syntax |
 
 Don't take that on our word — it is two commands, no auth:
@@ -88,7 +88,7 @@ fences, carrying a `yurtle:` version marker and the subject's metadata:
 ```yaml
 ---
 yurtle: v1.3
-id: EXP-1234
+id: EXP-0000
 type: expedition
 title: "Mac M5 Performance Testing"
 status: in_progress
@@ -113,7 +113,7 @@ tags: [performance, mac, testing]
 A collection document (an index, a hypothesis list) uses fenced `yurtle` blocks.
 Each block is Turtle: `@prefix` declarations followed by triple statements.
 
-~~~markdown
+````markdown
 ## Architecture hypotheses
 
 ```yurtle
@@ -124,7 +124,7 @@ Each block is Turtle: `@prefix` declarations followed by triple statements.
     rdfs:label "Unified cycle for training and reasoning" ;
     hyp:status "validated" .
 ```
-~~~
+````
 
 - One document may contain any number of blocks.
 - `<#local-id>` subjects are document-relative; prefixed names resolve against

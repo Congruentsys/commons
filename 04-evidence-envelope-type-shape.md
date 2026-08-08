@@ -20,7 +20,7 @@ authority, and not the verifier. Those are separate, withheld works (§5).
 
 ## 1. The type
 
-```
+```text
 EvidenceEnvelope {
     claim:            Triple,                 // the claim this evidence bears on
     producer:         String,                 // the producer artifact id (crate/model/version)
@@ -48,7 +48,7 @@ EvidenceEnvelope {
 
 ## 2. EvidenceAuthority
 
-```
+```text
 EvidenceAuthority = Candidate | Evidence
 ```
 
@@ -74,7 +74,7 @@ of the shape.)*
 
 When present, `score` is a **typed** score, not a bare float:
 
-```
+```text
 TypedScore {
     kind:               ScoreKind,   // what the number MEANS (e.g. posterior, classifier-prob)
     calibration_domain: String,      // the domain the number is calibrated on
